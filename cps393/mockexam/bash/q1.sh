@@ -1,5 +1,5 @@
-# NAME: 
-# CSID: 
+# NAME: Matthew Vuong 
+# CSID: mevuong
 # NAME and CSID must be the first two lines of each file.
 #
 # Q1: 5 marks)
@@ -51,4 +51,20 @@
 
 #!/bin/bash
 # your code here
+x="$1"
+n="$2"
+count=0
+lnum=0
+if [[ ! -f "$x" ]]; then
+	exit 1
+fi
 
+while IFS= read -r line; do
+	if (( count < n )); then
+		((count++))
+		echo "${count}) ${line}"
+	fi
+	((lnum++))
+done < "$x"
+
+echo "showing ${count} of ${lnum} lines"
