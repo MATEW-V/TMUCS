@@ -1,5 +1,5 @@
-# NAME: 
-# CSID: 
+# NAME: Matthew Vuong 
+# CSID: mevuong
 # NAME and CSID must be the first two lines of each file.
 #
 # Q2: 5 marks)
@@ -45,3 +45,19 @@
 #!/bin/bash
 # your code here
 
+if [[ ! -f "$1" ]]; then
+	exit 1
+fi
+count=0
+sum=0
+amt=0
+while IFS= read -r line; do
+	read -ra arr <<< "$line"
+	((count++))
+	(( amt = arr[1] * arr[2] ))
+	(( sum += amt ))
+	echo "${arr[0]} ${amt}"	
+done < "$1"
+
+echo "items: ${count}"
+echo "total: ${sum}"

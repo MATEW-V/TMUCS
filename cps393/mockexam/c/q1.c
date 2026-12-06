@@ -1,5 +1,5 @@
-/*  NAME: 
-    CSID: 
+/*  NAME: Matthew Vuong
+    CSID: mevuong
     NAME and CSID must be the first two lines of each file.
 
     Q1: 5 marks)
@@ -83,30 +83,55 @@ void printStack(stack *st)
 
 int stack_size(stack *st)
 {
-    // your code here
+    int count=0;
+    node *n = st->first;
+    while (n != NULL) {
+        count++;
+        n = n->next;
+    }
 
-    return 0; // Change this.
+    return count;
 }
 
 int push_digits(stack *st, int n)
-{
-    // your code here
+{   
+    if (n == 0) {
+        push(st, n);
+        return 1;
+    }
+    int count = 0;
+    while (n>0) {
+        push(st, n%10);
+        n/=10;
+        count++;
+    }
 
-    return 0; // Change this.
+    return count;
 }
 
 int pop_n(stack *st, int n, int *sum)
 {
-    // your code here
+    *sum = 0;
+    int count = 0;
 
-    return 0; // Change this.
+    for (int i = 0; i < n; i++) {
+        if (st->first == NULL) {
+            break;
+        }
+        node *temp = st -> first;
+        *sum+= temp->value;
+        st->first = temp->next;
+        free(temp);
+        count++;
+    }
+
+    return count; 
 }
 
 int clear_stack(stack *st)
 {
-    // your code here
-
-    return 0; // Change this.
+    int sum;
+    pop_n(st, stack_size(st), &sum);
 }
 
 int main(void)
