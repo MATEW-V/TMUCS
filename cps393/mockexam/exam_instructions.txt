@@ -1,0 +1,50 @@
+Instructions)
+
+In this directory, you will find two subfolders: 
+
+c/
+bash/
+
+Inside each subfolder are a series of question files
+that contain a question description. For C, these are
+.c files, and for bash, they are .sh files.
+
+There are four questions, each worth 5 marks (20 total):
+
+c/q1.c     - 5 marks
+c/q2.c     - 5 marks
+bash/q1.sh - 5 marks
+bash/q2.sh - 5 marks
+
+Complete these files according to the description, and 
+save them in their original directories. Please do not
+move them around.
+
+You MUST also place your name and ID in the NAME_AND_ID.txt
+file in this directory. Failure to do this may result in your
+exam not being marked. Do this immediately before you 
+start working on the questions
+
+At the top of ALL question files, you must also fill in 
+your full name and CSID.
+
+To run a bash question, first make it executable with
+chmod u+x q1.sh (for example), then run ./q1.sh with the
+arguments described in the question. Sample input files
+(q1input and q2input) are provided in the bash/ folder.
+
+To compile a C question, use gcc. For example:
+gcc q1.c -o q1
+
+Don't forget that you can use the man pages in a 
+terminal. Use "man <command>" to look up any bash 
+command, and "man 3 <function>" to look up documentation
+for any C function.
+
+If you prefer, you also have access to the GNU C manual.
+Open gnu-c-manual.html in this directory by double-clicking
+it.
+
+Be sure to save often. We cannot recover unsaved work.
+
+Good luck!
