@@ -1,0 +1,169 @@
+CPS393 Lab8 -- Control Flow and Command Line Arguments
+
+Complete each of the following C programs in a separate 
+file. Submit each using the submit-cps393aufkes command.
+
+###########################################################
+
+PROGRAM 1) 
+
+INPUT:
+
+  Program lab8_q1.c expects N+1 lines of input from stdin. 
+  The first line is some non-negative integer, N.  The 
+  remaining N lines each contain an integer. Assume the 
+  user enters proper input. For example, the files in1, 
+  in2, in3, and in4 all contain proper input.
+
+OUTPUT:
+
+  The program prints a table such as the following, where 
+  x is the maximum value of the N integers, n is the 
+  minimum value, t is the total, and a is the average. 
+  Note that the values should be lined up using tabs "\t":
+  
+  ----------------------------------------
+  Number Processed:       N
+  Maximum:                x
+  Minimum:                n
+  Total:                  t
+  Average:                a
+  ----------------------------------------
+
+EXIT CODE VALUE:
+
+  Program exits with 1 if N was greater than zero.
+  Program exits with 0 if N was zero.
+
+EXAMPLE:
+
+  Here is an example of running it using input from in1,
+  after the program is compiled:
+  
+  >./lab8_q1 <in1
+  --------------------------------------------
+  Number Processed:       7
+  Maximum:                564
+  Minimum:                -9
+  Total:                  867
+  Average:                123.857143
+  --------------------------------------------
+  
+###########################################################
+
+PROGRAM 2) 
+
+Write a program called lab8_q2.c that 
+  - prompts the user for a character and then a string.
+  - REMOVES all occurrences of that character from the 
+    string, and 
+  - prints the changed string forwards and backwards.
+
+The program must: 
+  - use a macro (#define) to set MAX to 100 (maximum length 
+    of string is 99).
+  - define and use functions:
+      void squeeze( char c, char str[] ) ; 
+      /* removes all occurrences of c from S */
+      void printBackwards( char str[] ) ;  
+      /* prints string in reverse */
+  - exit or return with code 0 (zero)
+
+The program may: 
+  - use gets if you wish
+
+You may assume:
+  - user always gives correctly formatted input.
+
+Note:
+  - when you pass an array/string to a function, any changes 
+    the function makes to that array/string are permanent.
+
+
+
+###########################################################
+
+PROGRAM 3) 
+
+Write a program named lab8_q3.c that takes 3 command line 
+arguments as follows:
+  - The first argument is an integer.
+  - The second argument is a readable file (which contains 
+    some number of integers, one per line.
+  - The third argument is the name of a file that can be 
+    opened for write.
+
+After your program finishes, the second file will be a copy 
+of the first, except that each integer in the file will be 
+increased by X, where X is the the integer given in the 
+first command line argument.
+
+e.g.,
+> gcc -o addTo lab8_q3.c
+> cat file1
+2
+3
+6
+100
+> ./addTo 2 file1 file2
+> cat file2
+4
+5
+8
+102
+> ./addTo -5 file1 file2
+> cat file2
+-3
+-2
+1
+95
+> ./addTo 3 
+usage: ./addTo <integer> <infile> <outfile>
+>
+
+ERROR CHECKING:
+
+  If any input is invalid, your program should print an 
+  appropriate error message on standard error (including 
+  the program name).
+
+Things you must check: 
+  - exactly 3 command line arguments
+  - first command line argument is an integer (must use 
+    function isInt below to determine this).
+  - second command line argument is a readable file. 
+    Hint: Check the return value of fopen...
+  - third command line argument is the name of a file 
+    that can be opened for write. Hint: Check the return 
+    value of fopen...
+
+ASSUME:
+  - the first file contains appropriate input, which is:
+    Zero or more lines. Each line contains one integer.
+
+FUNCTIONS:
+
+  - you must create/use at least the following function:
+    int isInt ( char *S ) ;
+    Function isInt returns: 
+    - true  (1) if string S contains only digits (with 
+      perhaps a '-' at the start to indicate a negative 
+      integer).
+    - false (0) otherwise
+
+###########################################################
+
+Submission) 
+
+    Submit your three C programs (lab8_q1.c, lab8_q2.c, lab8_q3.c)
+    using the submit-cps393aufkes command:
+    
+       submit-cps393aufkes lab8_q1.c
+       submit-cps393aufkes lab8_q2.c
+       submit-cps393aufkes lab8_q3.c
+
+
+
+
+
+
