@@ -45,27 +45,25 @@ int main(int argc, char *argv[])
 {
     FILE *out;
     out = fopen("laps.txt", "w");
-
     if (argc < 2) {
-        fprintf(out, "No laps");
+        fprintf(out, "No laps\n");
         fclose(out);
-        return 0;
+        return -1;
     }
 
-    double *data = malloc(argc-1 * sizeof(double));
+    double *data = malloc((argc-1)*sizeof(double));
     double min = atof(argv[1]);
 
     for (int i = 0; i < argc-1; i++) {
         data[i] = atof(argv[i+1]);
+        if (min > data[i]) {
+            min = data[i];
+        }
     }
-
     for (int i = 0; i < argc-1; i++) {
-        if (min > data[i]) min = data[i];
-        fprintf(out, "Lap %d: +%.2f\n",i+1, data[i]-min);
+        fprintf(out, "Lap %d: +%.2f\n", i+1, data[i]-min);
     }
-
-    fprintf(out, "Fastest: %.2f", min);
-    free(data);
+    fprintf(out, "Fastest: %.2f\n", min);
     fclose(out);
-    return 0;
+    return -1;
 }

@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+
 /*
     NAME: Matthew Vuong
     CSID: mevuong
@@ -29,31 +30,29 @@
 
 void print_primes (int lo, int hi)
 {
-   int count = 0;
-   int isPrime;
+    int count = 0; 
+    if (lo > hi) {
+        printf("invalid");
+        return;
+    }
 
-   if (lo > hi) {
-    printf("invalid");
-    return;
-   }
+    for (int i = lo; i <= hi; i++) {
+        if (i < 2) continue;
+        int is_prime = 1;
 
-    for (int k = lo; k < hi; k++) {
-        if (k < 2) continue;
-        isPrime = 1;
-
-        for (int i = 2; i*i <=k; i++) {
-            if (k%i == 0) {
-                isPrime = 0;
+        for (int j = 2; j*j <= i; j++)  {
+            if (i % j == 0) {
+                is_prime = 0;
                 break;
             }
         }
-        
-        if (isPrime) {
-            printf("%d ", k);
+
+        if (is_prime) {
+            printf("%d ", i);
             count++;
         }
-   }
-   printf("(%d primes)\n", count);
+    }
+    printf("(%d primes)\n", count);
 }
 
 int main()
