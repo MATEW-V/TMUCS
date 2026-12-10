@@ -131,7 +131,7 @@ int pop_n(stack *st, int n, int *sum)
 int clear_stack(stack *st)
 {
     int sum;
-    pop_n(st, stack_size(st), &sum);
+    return pop_n(st, stack_size(st), &sum);
 }
 
 int main(void)

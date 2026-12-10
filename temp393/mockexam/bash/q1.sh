@@ -51,20 +51,23 @@
 
 #!/bin/bash
 # your code here
-x="$1"
-n="$2"
-count=0
-lnum=0
-if [[ ! -f "$x" ]]; then
+if [[ ! -f "$1" ]]; then
 	exit 1
 fi
 
+if (( "$#" != 2 )); then 
+	exit 1
+fi
+
+count=0
+ln=0
+
 while IFS= read -r line; do
-	if (( count < n )); then
+	((ln++))
+	if (( "$count" < "$2" )); then
 		((count++))
 		echo "${count}) ${line}"
 	fi
-	((lnum++))
-done < "$x"
+done < "$1"
 
-echo "showing ${count} of ${lnum} lines"
+echo "showing ${count} of ${ln} lines"

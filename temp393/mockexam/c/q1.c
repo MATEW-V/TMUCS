@@ -83,55 +83,49 @@ void printStack(stack *st)
 
 int stack_size(stack *st)
 {
-    int count=0;
+    int count = 0;
     node *n = st->first;
-    while (n != NULL) {
+    while (n!=NULL) {
         count++;
         n = n->next;
     }
-
     return count;
 }
 
 int push_digits(stack *st, int n)
 {   
-    if (n == 0) {
-        push(st, n);
-        return 1;
-    }
     int count = 0;
+    if (n==0) {
+        push(st, n);
+        return 0;
+    }
     while (n>0) {
         push(st, n%10);
-        n/=10;
         count++;
+        n/=10;
     }
-
     return count;
 }
 
 int pop_n(stack *st, int n, int *sum)
 {
-    *sum = 0;
     int count = 0;
-
     for (int i = 0; i < n; i++) {
         if (st->first == NULL) {
             break;
         }
-        node *temp = st -> first;
-        *sum+= temp->value;
+        node *temp = st->first;
+        *sum += temp->value;
         st->first = temp->next;
         free(temp);
-        count++;
     }
-
-    return count; 
+    return count;
 }
 
 int clear_stack(stack *st)
 {
-    int sum;
-    pop_n(st, stack_size(st), &sum);
+    int sum = 0;
+    return pop_n(st, stack_size(st), &sum);
 }
 
 int main(void)

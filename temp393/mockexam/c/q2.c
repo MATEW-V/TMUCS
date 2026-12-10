@@ -54,34 +54,29 @@
 int main(int argc, char* argv[]) // Update this signature to accept arguments
 {
     if (argc < 2) {
-        printf("usage q2 WIDTH HEIGHT\n");
+        printf("usage: q2 WIDTH HEIGHT");
+        fprintf(stderr, "usage: q2 WIDTH HEIGHT");
+        return 1;
+    }
+    if (atoi(argv[1]) < 2 || atoi(argv[2]) < 2) {
+        fprintf(stderr, "too small");
+        return 1;
     }
 
-    int x = atoi(argv[1]);
-    int y = atoi(argv[2]);
     int b = 0;
     int in = 0;
-
-    if (x < 2 || y < 2) {
-        printf("size to small\n");
-    }
-
-    for (int j = 0; j < y; j++) {
-        for (int i = 0; i<x; i++) {
-                if (j == 0 || j == y-1) {
-                    printf("#");
-                    b++;
-                } else {
-                    if (i==0 || i == x-1) {
-                        printf("#");\
-                        b++;
-                    } else {
-                        printf(".");
-                        in++;
-                    }
-                }
+    for (int i = 0; i < atoi(argv[2]); i++) {
+        for (int j = 0; j < atoi(argv[1]); j++) {
+            if (i == 0 || i == atoi(argv[2])-1 || j == 0 || j == atoi(argv[1])-1) {
+                printf("#");
+                b++;
+            } else {
+                printf(".");
+                in++;
+            }
         }
         printf("\n");
     }
-    printf("Border: %d, Inside: %d\n", b, in);
+    printf("border: %d, inside: %d\n", b, in);
+    return 1;
 }

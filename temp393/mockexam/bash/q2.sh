@@ -44,20 +44,25 @@
 
 #!/bin/bash
 # your code here
-
-if [[ ! -f "$1" ]]; then
+if [[ ! -f "$1" ]]; then 
 	exit 1
 fi
+
+if [[ ! -r "$1" ]]; then
+	exit 1
+fi
+
 count=0
+tot=0
 sum=0
-amt=0
+ln=0
 while IFS= read -r line; do
 	read -ra arr <<< "$line"
-	((count++))
-	(( amt = arr[1] * arr[2] ))
-	(( sum += amt ))
-	echo "${arr[0]} ${amt}"	
+	(( tot = arr[1]*arr[2] ))
+	(( sum += tot ))
+	(( ln++ ))
+	echo "${arr[0]} ${tot}"
 done < "$1"
 
-echo "items: ${count}"
+echo "items: ${ln}"
 echo "total: ${sum}"
